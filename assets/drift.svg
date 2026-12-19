@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256">
+  <!-- Keep in sync with tools/make-icon.cs, which renders src/Drift/Assets/drift.ico -->
+  <defs>
+    <mask id="crescent">
+      <circle cx="46" cy="53" r="33" fill="#fff"/>
+      <circle cx="62" cy="40" r="28" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="50" cy="50" r="49" fill="#1e2a4a"/>
+  <circle cx="46" cy="53" r="33" fill="#f5d76e" mask="url(#crescent)"/>
+</svg>
