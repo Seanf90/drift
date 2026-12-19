@@ -4,9 +4,13 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms only for the tray icon (NotifyIcon); WPF has none of its own. -->
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- The manifest sets per-monitor DPI for WPF. WFO0003 is WinForms' advice for WinForms-run apps. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
     <ApplicationIcon>Assets\drift.ico</ApplicationIcon>
 
     <Version>0.1.0</Version>
@@ -18,6 +22,12 @@
   <ItemGroup>
     <EmbeddedResource Include="Assets\drift.ico" LogicalName="Drift.drift.ico" />
     <InternalsVisibleTo Include="Drift.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keep WinForms out of the implicit usings so names like Application and Button mean WPF's. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
   </ItemGroup>
 
 </Project>
