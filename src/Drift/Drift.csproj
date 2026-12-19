@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Assets\drift.ico</ApplicationIcon>
+
+    <Version>0.1.0</Version>
+    <Product>Drift</Product>
+    <Description>Sleep, hibernate or shut down your PC after a countdown.</Description>
+    <Copyright>Copyright (c) 2026 Sean</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\drift.ico" LogicalName="Drift.drift.ico" />
+    <InternalsVisibleTo Include="Drift.Tests" />
+  </ItemGroup>
+
+</Project>
