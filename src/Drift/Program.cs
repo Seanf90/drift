@@ -1,3 +1,5 @@
+using System.Windows;
+
 namespace Drift;
 
 internal static class Program
@@ -18,11 +20,17 @@ internal static class Program
 
         var dryRun = args.Any(a => string.Equals(a, "--dry-run", StringComparison.OrdinalIgnoreCase));
 
-        ApplicationConfiguration.Initialize();
+        // The tray icon and its menu are WinForms; let the menu follow the Windows theme too.
+        System.Windows.Forms.Application.EnableVisualStyles();
 #pragma warning disable WFO5001 // Dark mode is still marked experimental in WinForms.
-        Application.SetColorMode(SystemColorMode.System);
+        System.Windows.Forms.Application.SetColorMode(System.Windows.Forms.SystemColorMode.System);
 #pragma warning restore WFO5001
 
-        Application.Run(new MainForm(new Countdown(TimeProvider.System), new WindowsPowerController(), dryRun));
+        var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
+#pragma warning disable WPF0001 // The Fluent theme is still marked experimental in WPF.
+        app.ThemeMode = ThemeMode.System;
+#pragma warning restore WPF0001
+
+        app.Run(new MainWindow(new Countdown(TimeProvider.System), new WindowsPowerController(), dryRun));
     }
 }
